@@ -1,0 +1,58 @@
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white p-3">
+            <h2 class="h4 mb-0 text-capitalize">📅 {{ titoloMese }}</h2>
+        </div>
+
+        <div class="card-body bg-light">
+            <div class="row mb-4 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Data del giorno</label>
+                    <input type="date" class="form-control form-control-lg" [(ngModel)]="dataSelezionata">
+                </div>
+                <div class="col-md-8 text-end">
+                    <p class="text-muted small">Tutti i cantieri inseriti avranno questa data.</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div *ngFor="let cantiere of listaCantieri; let i = index"
+                class="card mb-3 border-start border-4 border-info shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="card-title text-info mb-0">Cantiere #{{ i + 1 }}</h5>
+                        <button *ngIf="listaCantieri.length > 1" (click)="rimuoviCantiere(i)"
+                            class="btn btn-outline-danger btn-sm">Rimuovi</button>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-9">
+                            <label class="form-label">Nome Cantiere</label>
+                            <input type="text" class="form-control" [(ngModel)]="cantiere.nomeCantiere"
+                                placeholder="Dove sei stato?">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Ore</label>
+                            <input type="number" class="form-control" [(ngModel)]="cantiere.oreLavorate">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Descrizione Lavori</label>
+                            <textarea class="form-control" rows="2" [(ngModel)]="cantiere.descrizioneLavori"
+                                placeholder="Dettagli dell'intervento..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-between mt-4">
+                <button type="button" (click)="aggiungiCantiere()" class="btn btn-outline-primary py-2 px-4">
+                    + Aggiungi un altro cantiere oggi
+                </button>
+                <button (click)="salvaGiornata()" class="btn btn-success btn-lg px-5 shadow">
+                    SALVA TUTTO IL GIORNO
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
